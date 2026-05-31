@@ -15,7 +15,6 @@
 *.app
 #Rapid Application Development File
 rad.json
-tlo.json
 #Translation Base-file
 *.g.xlf
 #License-files
@@ -23,3 +22,5 @@ tlo.json
 *.flf
 #Test results file
 TestResults.xml
+#############
+tlo.json

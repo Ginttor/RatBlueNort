@@ -76,13 +76,14 @@ def enls(o):#ejecuta la funsion de enlasar de archibos
                 for e in l:
                     if e==tlo["rg"]["enls"][int(g)].split("/")[len(tlo["rg"]["enls"][int(g)].split("/"))-1]:est=e;break
                 if est!="":
-                    orn=datetime.fromtimestamp(os.path.getmtime(tlo["rg"]["enls"][int(g)]))
-                    cst=datetime.fromtimestamp(os.path.getmtime(o+"/"+e))
+                    orn="";cst=""
+                    if os.path.exists(tlo["rg"]["enls"][int(g)]):orn=datetime.fromtimestamp(os.path.getmtime(tlo["rg"]["enls"][int(g)]))
+                    if os.path.exists(o+"/"+e)                  :cst=datetime.fromtimestamp(os.path.getmtime(o+"/"+e))
                     print(g,"-T::",e,"-",orn," >< ", cst)
-                    if   orn<cst:
+                    if  orn!="" and cst!="" and orn<cst:
                         print("ORIGINAl")
                         shutil.copy(tlo["rg"]["enls"][int(g)], o+"/"+tlo["rg"]["enls"][int(g)].split("/")[len(tlo["rg"]["enls"][int(g)].split("/"))-1])
-                    elif orn>cst:
+                    elif orn!="" and cst!="" and orn>cst:
                         print("SATELITE")
                         shutil.copy(o+"/"+tlo["rg"]["enls"][int(g)].split("/")[len(tlo["rg"]["enls"][int(g)].split("/"))-1], tlo["rg"]["enls"][int(g)])
                 else:
