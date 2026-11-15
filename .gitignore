@@ -23,4 +23,5 @@ rad.json
 #Test results file
 TestResults.xml
 #############
-tlo.json
+*.json
+*.html
